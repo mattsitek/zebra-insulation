@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Profit &amp; Time Audit — Zebra Insulation / Level Up / Emperor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pacifico&family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* Direct @font-face for Pacifico — bypasses Google Fonts CSS chain in case it doesn't load */
+@font-face {
+  font-family: 'Pacifico';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/pacifico/v22/FwZY7-Qmy14u9lezJ-6H6MmBp0u-.woff2) format('woff2');
+}
+
+:root {
+  --rivet-navy: #1e2a4a;
+  --rivet-navy-deep: #151f37;
+  --rivet-navy-soft: #2a3a5c;
+  --rivet-orange: #ed895a;
+  --rivet-orange-soft: #f4a57f;
+  --rivet-white: #fafafa;
+  --rivet-muted: #9aa7bf;
+  --rivet-card: rgba(255,255,255,0.04);
+  --rivet-card-border: rgba(255,255,255,0.08);
+  --rivet-card-hover: rgba(255,255,255,0.06);
+  --rivet-orange-glow: rgba(237,137,90,0.12);
+  --rivet-orange-border: rgba(237,137,90,0.35);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--rivet-navy);
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(237,137,90,0.07), transparent 40%),
+    radial-gradient(circle at 85% 85%, rgba(237,137,90,0.05), transparent 40%);
+  color: var(--rivet-white);
+  min-height: 100vh;
+  line-height: 1.6;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.site-header {
+  border-bottom: 1px solid var(--rivet-card-border);
+  padding: 18px 0;
+  background: rgba(21, 31, 55, 0.7);
+  backdrop-filter: blur(10px);
+  position: sticky; top: 0; z-index: 100;
+}
+.header-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.header-logo {
+  font-family: 'Pacifico', 'Brush Script MT', 'Lucida Handwriting', cursive;
+  font-size: 28px;
+  color: var(--rivet-white);
+  line-height: 1;
+  font-weight: 400;
+}
+.header-meta {
+  font-size: 11px;
+  color: var(--rivet-muted);
+  text-align: right;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.header-meta strong { color: var(--rivet-orange); }
+
+.main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 56px 32px 80px;
+}
+
+/* HERO */
+.hero { padding: 20px 0 48px; }
+.hero-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border: 1px solid var(--rivet-orange-border);
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--rivet-orange);
+  background: var(--rivet-orange-glow);
+  margin-bottom: 24px;
+}
+.hero h1 {
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--rivet-white);
+  margin-bottom: 20px;
+}
+.hero h1 .accent { color: var(--rivet-orange); }
+.hero-sub {
+  font-size: 18px;
+  color: var(--rivet-muted);
+  line-height: 1.5;
+  max-width: 720px;
+  margin-bottom: 24px;
+}
+
+/* SECTIONS */
+.section {
+  padding: 48px 0;
+  border-top: 1px solid var(--rivet-card-border);
+}
+.section-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--rivet-orange);
+  margin-bottom: 10px;
+}
+.section-title {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--rivet-white);
+  margin-bottom: 24px;
+  letter-spacing: -0.01em;
+}
+.section-intro {
+  font-size: 15px;
+  color: var(--rivet-muted);
+  line-height: 1.7;
+  max-width: 680px;
+  margin-bottom: 28px;
+}
+
+/* QUOTE */
+.quote-block {
+  background: var(--rivet-card);
+  border-left: 3px solid var(--rivet-orange);
+  padding: 22px 26px;
+  border-radius: 0 10px 10px 0;
+  margin: 0 0 24px;
+}
+.quote-block p {
+  font-size: 18px;
+  font-style: italic;
+  color: var(--rivet-white);
+  line-height: 1.5;
+  margin: 0;
+}
+.quote-attr {
+  display: block;
+  font-size: 12px;
+  color: var(--rivet-orange);
+  font-style: normal;
+  font-weight: 600;
+  margin-top: 10px;
+  letter-spacing: 0.5px;
+}
+
+/* STAT ROW */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 24px;
+}
+.stat-card {
+  padding: 22px 16px;
+  border-radius: 10px;
+  background: var(--rivet-card);
+  border: 1px solid var(--rivet-card-border);
+  text-align: center;
+  transition: all 0.2s;
+}
+.stat-card:hover { background: var(--rivet-card-hover); border-color: var(--rivet-orange-border); }
+.stat-number {
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--rivet-orange);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.stat-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--rivet-white);
+  margin-top: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.stat-desc {
+  font-size: 11px;
+  color: var(--rivet-muted);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+/* CONSTRAINT CARDS */
+.constraint {
+  padding: 36px 40px;
+  border-radius: 16px;
+  background: var(--rivet-navy-deep);
+  border: 1px solid var(--rivet-card-border);
+  margin-bottom: 24px;
+}
+.constraint-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.constraint-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--rivet-orange);
+  color: white;
+  font-weight: 800;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.constraint-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--rivet-white);
+  letter-spacing: -0.01em;
+}
+.constraint-problem {
+  font-size: 15px;
+  color: var(--rivet-muted);
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+.constraint-problem strong { color: var(--rivet-white); }
+
+/* MATH GRID */
+.math-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.math-card {
+  padding: 24px 22px;
+  border-radius: 12px;
+  background: var(--rivet-card);
+  border: 1px solid var(--rivet-card-border);
+}
+.math-card .label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--rivet-orange);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.math-card .huge {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--rivet-white);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+.math-card .caption {
+  font-size: 13px;
+  color: var(--rivet-muted);
+  line-height: 1.5;
+}
+.math-card .caption strong { color: var(--rivet-white); }
+
+.impact-bar {
+  padding: 20px 24px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(237,137,90,0.15) 0%, rgba(237,137,90,0.05) 100%);
+  border: 1px solid var(--rivet-orange-border);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.impact-bar .impact-number {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--rivet-orange);
+  white-space: nowrap;
+}
+.impact-bar .impact-text {
+  font-size: 14px;
+  color: var(--rivet-white);
+  line-height: 1.5;
+}
+
+/* SOLUTION CARDS */
+.solution-card {
+  padding: 22px;
+  border-radius: 12px;
+  background: var(--rivet-card);
+  border: 1px solid var(--rivet-card-border);
+  margin-top: 20px;
+}
+.solution-card .tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--rivet-orange);
+  margin-bottom: 8px;
+}
+.solution-card h4 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--rivet-white);
+  margin-bottom: 8px;
+}
+.solution-card p {
+  font-size: 13px;
+  color: var(--rivet-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* PRIORITY TABLE */
+.priority-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+.priority-table th {
+  text-align: left;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--rivet-orange);
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--rivet-card-border);
+}
+.priority-table td {
+  font-size: 14px;
+  color: var(--rivet-muted);
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--rivet-card-border);
+}
+.priority-table td strong { color: var(--rivet-white); }
+.priority-table tr:first-child td {
+  background: var(--rivet-orange-glow);
+}
+.priority-rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--rivet-orange);
+  color: white;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+/* PUNCHLINE */
+.math-punchline {
+  padding: 28px 32px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #ed895a 0%, #d56a3a 100%);
+  text-align: center;
+  margin-top: 32px;
+}
+.math-punchline .kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 10px;
+}
+.math-punchline .line {
+  font-size: 30px;
+  font-weight: 800;
+  color: white;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.math-punchline .sub {
+  font-size: 13px;
+  color: rgba(255,255,255,0.9);
+  margin-top: 10px;
+  line-height: 1.5;
+}
+
+/* NEXT STEPS */
+.next-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 8px;
+}
+.step-item {
+  position: relative;
+  padding: 24px 20px 22px;
+  border-radius: 12px;
+  background: var(--rivet-card);
+  border: 1px solid var(--rivet-card-border);
+  transition: all 0.2s;
+}
+.step-item:hover { background: var(--rivet-card-hover); border-color: var(--rivet-orange-border); }
+.step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--rivet-orange);
+  color: white;
+  font-weight: 800;
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+.step-item h4 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--rivet-white);
+  margin-bottom: 6px;
+}
+.step-item p {
+  font-size: 12.5px;
+  color: var(--rivet-muted);
+  line-height: 1.55;
+  margin: 0;
+}
+.step-item .when {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--rivet-orange);
+  margin-top: 12px;
+}
+
+/* STATUS BADGES */
+.status-badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.status-badge .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.status-complete {
+  background: rgba(76, 217, 100, 0.12);
+  border: 1px solid rgba(76, 217, 100, 0.4);
+  color: #4cd964;
+}
+.status-complete .dot {
+  background: #4cd964;
+}
+.status-in-progress {
+  background: rgba(237, 137, 90, 0.15);
+  border: 1px solid var(--rivet-orange-border);
+  color: var(--rivet-orange);
+}
+.status-in-progress .dot {
+  background: var(--rivet-orange);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+.status-pending {
+  background: rgba(154, 167, 191, 0.1);
+  border: 1px solid rgba(154, 167, 191, 0.25);
+  color: var(--rivet-muted);
+}
+.status-pending .dot {
+  background: var(--rivet-muted);
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.3); }
+}
+.step-item.is-complete {
+  opacity: 0.85;
+}
+.step-item.is-complete .step-number {
+  background: #4cd964;
+}
+
+/* CTA */
+.cta {
+  margin-top: 48px;
+  padding: 40px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--rivet-navy-soft) 0%, var(--rivet-navy) 100%);
+  border: 1px solid var(--rivet-orange-border);
+  text-align: center;
+}
+.cta h2 {
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--rivet-white);
+  margin-bottom: 10px;
+}
+.cta p {
+  font-size: 14px;
+  color: var(--rivet-muted);
+  margin-bottom: 22px;
+}
+.cta-btn {
+  display: inline-block;
+  background: var(--rivet-orange);
+  color: white;
+  padding: 14px 36px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
+  transition: all 0.2s;
+}
+.cta-btn:hover { background: var(--rivet-orange-soft); transform: translateY(-1px); }
+.cta-contact {
+  margin-top: 18px;
+  font-size: 12px;
+  color: var(--rivet-muted);
+}
+.cta-contact span { color: var(--rivet-orange); margin: 0 8px; }
+
+.site-footer {
+  padding: 28px 0;
+  text-align: center;
+  border-top: 1px solid var(--rivet-card-border);
+  margin-top: 40px;
+  font-size: 11px;
+  color: var(--rivet-muted);
+}
+.site-footer .brand {
+  font-family: 'Pacifico', 'Brush Script MT', 'Lucida Handwriting', cursive;
+  font-size: 16px;
+  color: var(--rivet-white);
+  margin-right: 8px;
+  font-weight: 400;
+}
+
+@media (max-width: 720px) {
+  .main { padding: 40px 20px 60px; }
+  .hero h1 { font-size: 34px; }
+  .section-title { font-size: 24px; }
+  .stat-row, .math-grid, .next-steps { grid-template-columns: 1fr; }
+  .constraint { padding: 24px 20px; }
+  .impact-bar { flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-logo">Rivet</div>
+    <div class="header-meta">AI Profit &amp; Time Audit<br><strong>Updated Apr 28, 2026</strong></div>
+  </div>
+</header>
+
+<main class="main">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">Prepared for Mike Elder &nbsp;•&nbsp; Updated Apr 28, 2026</div>
+    <h1>Selected: <span class="accent">AI Blueprint Estimator.</span></h1>
+    <p class="hero-sub">From the audit, you elected to move forward on the Blueprint Estimator first — the move that directly attacks Mike-time. This document is now the project record: what we're building, what it costs, and the path from SOW to live in ~3 weeks. The rest of the audit findings stay on the roadmap.</p>
+  </section>
+
+  <!-- OVERVIEW -->
+  <section class="section">
+    <div class="section-label">What's Changed Since The First Pass</div>
+    <h2 class="section-title">Less duplication. Bigger upside. New leverage.</h2>
+    <p class="section-intro">Three things shifted on our follow-up call: Emperor is no longer being scheduled in (just a placeholder for old quotes), Level Up is likely sold to a new operator who wants the digital infrastructure, and a new high-value problem surfaced — bidding new construction jobs off PDF blueprints. Here's the updated picture.</p>
+
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="stat-number">1–2</div>
+        <div class="stat-label">Active CRMs</div>
+        <div class="stat-desc">Zebra primary, Emperor parking lot</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">8–10</div>
+        <div class="stat-label">Hours / Month</div>
+        <div class="stat-desc">On scheduling rework</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">30–60 min</div>
+        <div class="stat-label">Per Blueprint</div>
+        <div class="stat-desc">Manual takeoff time on Mike</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONSTRAINT 1 -->
+  <section class="section">
+    <div class="section-label">Constraint #1</div>
+    <h2 class="section-title">Reschedules eat hours. The phone calls are the bottleneck.</h2>
+
+    <div class="constraint">
+      <div class="constraint-header">
+        <div class="constraint-num">1</div>
+        <div class="constraint-title">Schedule Reshuffle &amp; Backfill Logic</div>
+      </div>
+      <div class="constraint-problem">
+        With Emperor now redirected into Zebra, the triple data entry problem is mostly gone. What remains is the real headache: <strong>schedules change every week — 6 to 8 jobs shifted yesterday alone.</strong> When a job drops, you mentally walk the board: which crews are available, which trucks (3 foam, 3 blown-in), which jobs can flex, who can be pulled forward from next week, and which property management bundle can backfill the gap.
+        <br><br>
+        That logic lives in your head. Today the retirement center buffer ($200K project, ~15 days left) hides the empty-slot risk. Once it wraps, an open install day costs roughly <strong>$3,500</strong> in missed revenue. And the bottleneck on rescheduling isn't the logic — it's the phone calls to customers. Real-time answers require real voices, not text.
+      </div>
+
+      <div class="math-grid">
+        <div class="math-card">
+          <div class="label">Schedule Rework</div>
+          <div class="huge">8–10 hrs</div>
+          <div class="caption"><strong>Per month</strong> on you and your admin reshuffling jobs, walking the unscheduled list, and making backfill calls.</div>
+        </div>
+        <div class="math-card">
+          <div class="label">Triple Data Entry</div>
+          <div class="huge">~Resolved</div>
+          <div class="caption"><strong>Emperor is parked.</strong> Level Up likely sold. The copy/paste tax effectively goes away once the transition completes.</div>
+        </div>
+        <div class="math-card">
+          <div class="label">Empty Slot Risk</div>
+          <div class="huge">$10K–$20K</div>
+          <div class="caption"><strong>Per month</strong> in missed revenue once the retirement center wraps and the buffer is gone. ~$3,500 per dead install day.</div>
+        </div>
+        <div class="math-card">
+          <div class="label">The Real Bottleneck</div>
+          <div class="huge">Phone calls</div>
+          <div class="caption"><strong>Not the logic — the dialing.</strong> You're not comfortable putting customers on an AI voice agent yet, and that's the labor that would actually need automating.</div>
+        </div>
+      </div>
+
+      <div class="impact-bar">
+        <div class="impact-number">$120K–$240K/yr</div>
+        <div class="impact-text">Forward-looking, once the retirement center buffer ends. Plus 8–10 hours per month of rework today.</div>
+      </div>
+
+      <div class="solution-card">
+        <div class="tag">The Fix — Smart Scheduler (Back-Burner)</div>
+        <h4>Logic engine that surfaces options. You stay on the phone.</h4>
+        <p>An AI layer that watches the board, scores backfill options against equipment, crew, and revenue rules, and surfaces "Option A / Option B" recommendations to your phone for one-tap approval. Your admin still makes the customer calls — the AI just removes the mental load of figuring out who to move where. <strong>Recommendation:</strong> back-burner this until you're ready to revisit AI voice for outbound. The squeeze isn't worth the build until then.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONSTRAINT 2 -->
+  <section class="section">
+    <div class="section-label">Constraint #2 &nbsp;•&nbsp; Top Priority</div>
+    <h2 class="section-title">Empire does the work. Zebra gets the credit. And you can't filter the bad ones out.</h2>
+
+    <div class="constraint">
+      <div class="constraint-header">
+        <div class="constraint-num">2</div>
+        <div class="constraint-title">Review Routing + Star Filtering + Format Fix</div>
+      </div>
+      <div class="constraint-problem">
+        Three problems are tangled into one workflow. <strong>One:</strong> every job — Empire-sourced or Zebra-sourced — fires a review request out of Zebra's HCP, so Empire's GBP starves while Zebra builds reputation it didn't earn. <strong>Two:</strong> HouseCall Pro's review request doesn't have a "kick anything below 4 stars to internal" guardrail, so a bad day on a stamped concrete job or a rebar surprise on a Level Up lift goes straight to Google. <strong>Three:</strong> when a customer leaves a 5-star review using a Yahoo or Hotmail address, HCP captures it internally but it never posts to your Google profile — and you have to call them back and ask them to redo it from a Gmail account.
+        <br><br>
+        You said it yourself: "the thought of bad reviews keeps me up at night." Review velocity is what keeps you in the Map Pack. Bad routing, bad emails, and unfiltered 1–3 stars are all eroding the asset that drives most of your leads.
+      </div>
+
+      <div class="math-grid">
+        <div class="math-card">
+          <div class="label">Misrouted Reviews</div>
+          <div class="huge">5–10</div>
+          <div class="caption"><strong>Per month</strong> — Empire-sourced jobs firing review requests under the Zebra brand. <strong>60–120 per year</strong> building the wrong GBP.</div>
+        </div>
+        <div class="math-card">
+          <div class="label">Yahoo/Hotmail Drop-Off</div>
+          <div class="huge">Recoverable</div>
+          <div class="caption"><strong>5-star reviews</strong> that never make it to Google because the customer assumed they needed Gmail. Solved with a 30-second "use your existing email to create a Google account" walkthrough on the intake page.</div>
+        </div>
+        <div class="math-card">
+          <div class="label">Bad Reviews Slipping Through</div>
+          <div class="huge">High Risk</div>
+          <div class="caption"><strong>Today there's no filter.</strong> A 1–3 star from an Ann Arbor "collection of crazies" or a Level Up rebar surprise goes straight to your public profile.</div>
+        </div>
+        <div class="math-card">
+          <div class="label">Review Volume Lift</div>
+          <div class="huge">2–3x</div>
+          <div class="caption"><strong>Today: ~30% of customers leave a review.</strong> A 3-message follow-up sequence pushes that to 60–70%. Monthly reviews <strong>jump from 5–10 to 15–25</strong>.</div>
+        </div>
+        <div class="math-card">
+          <div class="label">Lost Jobs (Empire GBP)</div>
+          <div class="huge">1–3</div>
+          <div class="caption"><strong>Per month</strong> in Empire's service area. Average ticket ~$3K–$3.5K, but commercial work runs $28K and one-off jobs can hit $100K.</div>
+        </div>
+        <div class="math-card">
+          <div class="label">Per-Job Volume Lift</div>
+          <div class="huge">+30–40%</div>
+          <div class="caption"><strong>Multi-touch &gt; single-touch.</strong> Industry data on review request follow-ups: most reviews come in on touch #2 or #3, not the first ask.</div>
+        </div>
+      </div>
+
+      <div class="impact-bar">
+        <div class="impact-number">$36K–$120K/yr</div>
+        <div class="impact-text">In revenue influenced by Empire's invisible GBP, with commercial-job upside well beyond that. Plus the ongoing reputation risk from unfiltered low-star reviews on Zebra and Level Up.</div>
+      </div>
+
+      <div class="solution-card">
+        <div class="tag">The Fix — Smart Review Router</div>
+        <h4>Filter. Route. Capture. Then nudge until they review.</h4>
+        <p><strong>1. Hosted intake page.</strong> A custom Zebra-branded "How did we do?" page sits between HouseCall Pro and Google. <strong>4 or 5 stars</strong> → routed to the correct GBP based on the lead-source tag in HCP (Empire jobs to Empire's GBP, Zebra to Zebra's). <strong>3 stars or below</strong> → routed to an internal feedback form that emails you directly so you can address it before it goes public.</p>
+        <p style="margin-top: 12px;"><strong>2. Yahoo/Hotmail education.</strong> Built-in walkthrough on the intake page that shows non-Gmail customers how to use their existing email address to create a Google account in 60 seconds. Recovers the 5-star reviews HCP currently drops.</p>
+        <p style="margin-top: 12px;"><strong>3. Three-touch follow-up sequence.</strong> Day 1 text (peak satisfaction). Day 5 email if no response (different channel, longer-form). Day 14 text (final ask). Bonus Day 45 "energy bill check-in" unique to insulation. Stops automatically when a review is left.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONSTRAINT 3 -->
+  <section class="section">
+    <div class="section-label">Constraint #3</div>
+    <h2 class="section-title">The schedule changes. The material order doesn't.</h2>
+
+    <div class="constraint">
+      <div class="constraint-header">
+        <div class="constraint-num">3</div>
+        <div class="constraint-title">Material Stockouts &amp; Wrong-Width Surprises</div>
+      </div>
+      <div class="constraint-problem">
+        Your admin orders materials based on the week's schedule. But the schedule changes mid-week, and the data inputs in HCP aren't always clean. Today's example: a guy had to drive to Livonia mid-morning to grab the right product because the truck loaded out with 16-inch width when the job needed 24-inch.
+        <br><br>
+        Buying blown-in by the truckload has reduced the pain on that side, but the rest of the SKU mix still gets caught flat-footed when jobs move. <strong>Less of an immediate fire than the review problem — but a growing one as you scale.</strong> You acknowledged the data hygiene work has to happen anyway, which is the real prerequisite for solving this cleanly.
+      </div>
+
+      <div class="math-grid">
+        <div class="math-card">
+          <div class="label">Admin Logistics Time</div>
+          <div class="huge">10–20 hrs</div>
+          <div class="caption"><strong>Per month</strong> on materials estimating, ordering, tracking, and emergency runs to the distributor.</div>
+        </div>
+        <div class="math-card">
+          <div class="label">Dead Install Days</div>
+          <div class="huge">$2.5K–$7K</div>
+          <div class="caption"><strong>Per month</strong> when wrong-SKU surprises burn part or all of an install day. ~$3,500 per fully dead day.</div>
+        </div>
+      </div>
+
+      <div class="impact-bar">
+        <div class="impact-number">$30K–$84K/yr</div>
+        <div class="impact-text">In lost revenue and admin drag from materials being one schedule change behind. Bigger as volume grows; bigger still without clean data hygiene.</div>
+      </div>
+
+      <div class="solution-card">
+        <div class="tag">The Fix — Schedule-Linked Material Ordering (Phase 2)</div>
+        <h4>Clean the data first, then automate the daily order sheet</h4>
+        <p>Step 1: tighten data inputs in HCP so SKU + width + R-value + sqft are reliable. Step 2: pull from the live schedule each morning and generate a daily order sheet for your admin, flagging stockout risks before the truck loads. Recommended after the review fix and the blueprint estimator are in place.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONSTRAINT 4 — NEW -->
+  <section class="section">
+    <div class="section-label">Constraint #4 &nbsp;•&nbsp; New Opportunity</div>
+    <h2 class="section-title">You're spending an hour per blueprint. AI can do it in two minutes.</h2>
+
+    <div class="constraint">
+      <div class="constraint-header">
+        <div class="constraint-num">4</div>
+        <div class="constraint-title">Blueprint Takeoffs for New Construction Bids</div>
+      </div>
+      <div class="constraint-problem">
+        Every new construction lead drops a set of blueprints in your inbox. You sit down, measure walls, deduct windows, calculate attic sqft, figure ceiling square footage, and back into a number. <strong>30 to 60 minutes per house.</strong> That work is the kind of work your team isn't great at, so it falls on you. You tried ChatGPT once and it was "grossly wrong," so you wrote off the idea.
+        <br><br>
+        The off-the-shelf tools are wrong because they're generic. A custom AI takeoff agent — trained on your rules, your assemblies, and a handful of real Zebra blueprints — is a different animal. Same thing one of my paver clients in South Carolina runs. The blueprints come in as PDFs 99% of the time, which is exactly what the agent needs.
+      </div>
+
+      <div class="math-grid">
+        <div class="math-card">
+          <div class="label">Mike's Time</div>
+          <div class="huge">8–13 hrs</div>
+          <div class="caption"><strong>Per month</strong> doing manual takeoffs. You confirmed 2–3 hours every week. Time you've already said is the bottleneck on the business.</div>
+        </div>
+        <div class="math-card">
+          <div class="label">Bid Speed</div>
+          <div class="huge">2 min</div>
+          <div class="caption"><strong>Per blueprint</strong> instead of 30–60 minutes. Faster turnaround on builder leads = higher win rate on the ones where you respond first.</div>
+        </div>
+        <div class="math-card">
+          <div class="label">Bid Accuracy</div>
+          <div class="huge">Higher</div>
+          <div class="caption"><strong>Consistent assemblies, no math mistakes.</strong> Trained on your rules, not on a generic chatbot's guess.</div>
+        </div>
+        <div class="math-card">
+          <div class="label">Capacity Unlock</div>
+          <div class="huge">More Bids</div>
+          <div class="caption"><strong>You bid more new construction</strong> because the cost per bid drops. The jobs you would've passed on now make sense to quote.</div>
+        </div>
+      </div>
+
+      <div class="impact-bar">
+        <div class="impact-number">$30K–$60K/yr</div>
+        <div class="impact-text">From recovered Mike-time (8–13 hrs/mo at owner-level opportunity cost) plus incremental new construction wins from faster, more consistent bidding.</div>
+      </div>
+
+      <div class="solution-card">
+        <div class="tag">The Fix — Custom Blueprint Estimator</div>
+        <h4>Drop a PDF in. Get a takeoff out.</h4>
+        <p>Upload the PDF blueprint. The agent identifies wall lines, windows, doors, attic and ceiling areas, runs your insulation rules (R-value targets, assemblies, your typical deductions), and outputs a structured takeoff: wall sqft, attic sqft, window/door deductions, recommended product mix. We train it on 5–10 of your real blueprints up front so it learns Zebra's quirks. Outputs into the format you bid from today — spreadsheet, PDF, or directly into HCP.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOTAL IMPACT -->
+  <section class="section">
+    <div class="section-label">Total Impact (Updated)</div>
+    <h2 class="section-title">What these constraints are costing you — combined.</h2>
+
+    <div class="math-punchline">
+      <div class="kicker">Annual Revenue + Time at Risk</div>
+      <div class="line">$180K – $500K per year</div>
+      <div class="sub">Across review misrouting, schedule reshuffle drag, materials stockouts, and manual blueprint takeoffs. Plus 25–40 hours per month of you and your admin's time on work that doesn't need a human.</div>
+    </div>
+  </section>
+
+  <!-- PRIORITY -->
+  <section class="section">
+    <div class="section-label">Priority Ranking (Updated)</div>
+    <h2 class="section-title">Blueprint Estimator is the selected path forward.</h2>
+    <p class="section-intro">After reviewing the audit, you elected to move forward on the Blueprint Estimator first. It directly attacks Mike-time — your stated bottleneck. The other constraints stay on the roadmap; we revisit them after this is live and producing value.</p>
+
+    <table class="priority-table">
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Constraint</th>
+          <th>Annual Impact</th>
+          <th>Status</th>
+          <th>Timeline</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="priority-rank">1</span></td>
+          <td><strong>Blueprint Estimator (PDF → takeoff)</strong></td>
+          <td>$30K–$60K + Mike-time</td>
+          <td><strong style="color: var(--rivet-orange);">Selected — Active Build</strong></td>
+          <td>~3 weeks</td>
+        </tr>
+        <tr>
+          <td><span class="priority-rank">2</span></td>
+          <td>Smart Review Router</td>
+          <td>$36K–$120K + reputation</td>
+          <td>Demoed — Deferred</td>
+          <td>Revisit later</td>
+        </tr>
+        <tr>
+          <td><span class="priority-rank">3</span></td>
+          <td>Schedule-Linked Material Ordering</td>
+          <td>$30K–$84K + 10–20 hrs/mo</td>
+          <td>Roadmap</td>
+          <td>After data hygiene</td>
+        </tr>
+        <tr>
+          <td><span class="priority-rank">4</span></td>
+          <td>Smart Scheduler</td>
+          <td>$120K–$240K + 8–10 hrs/mo</td>
+          <td>Back-burner</td>
+          <td>When ready for AI voice</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="section-intro" style="margin-top: 28px;">Single focus: ship the Blueprint Estimator, prove it on real bids, recover your hours. We can revisit the review router and the rest after you're using the takeoff agent week to week.</p>
+  </section>
+
+  <!-- INVESTMENT — SIMPLIFIED -->
+  <section class="section">
+    <div class="section-label">Investment</div>
+    <h2 class="section-title">Blueprint Estimator — pricing.</h2>
+    <p class="section-intro">One-time build fee plus a monthly to keep it running, tuned, and improving. Monthly covers hosting, model usage, monitoring, and ongoing accuracy refinement as your assemblies and product mix evolve. Cancel anytime.</p>
+
+    <div class="math-grid">
+      <div class="math-card">
+        <div class="label">One-Time Setup</div>
+        <div class="huge">$4,500</div>
+        <div class="caption"><strong>Custom Blueprint Estimator build.</strong> Includes discovery, training on 5–10 of your real blueprints, codifying your assembly rules and deductions, output format that matches your current bid spreadsheet, hosted upload page, 30 days of accuracy tuning post-launch, and full handover docs.</div>
+      </div>
+      <div class="math-card">
+        <div class="label">Monthly</div>
+        <div class="huge">$275/mo</div>
+        <div class="caption"><strong>Run, maintain, improve.</strong> Hosting, PDF processing, model inference costs, monitoring, ongoing accuracy tuning as new edge cases come up, and assembly rule updates as your product mix evolves. Cancel anytime.</div>
+      </div>
+    </div>
+
+    <table class="priority-table" style="margin-top: 28px;">
+      <thead>
+        <tr>
+          <th>Investment</th>
+          <th>Year 1</th>
+          <th>Year 2+</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Setup</strong></td>
+          <td>$4,500 one-time</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><strong>Monthly ($275 × 12)</strong></td>
+          <td>$3,300</td>
+          <td>$3,300</td>
+        </tr>
+        <tr>
+          <td><strong>Total</strong></td>
+          <td><strong>$7,800</strong></td>
+          <td><strong>$3,300</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="impact-bar" style="margin-top: 20px;">
+      <div class="impact-number">~4–8x ROI Year 1</div>
+      <div class="impact-text">$7,800 Year 1 investment against $30K–$60K/yr in recovered Mike-time and incremental new construction wins. Payback hits inside the first quarter; the rest of Year 1 is upside.</div>
+    </div>
+
+    <div class="solution-card">
+      <div class="tag">What's Included in Monthly</div>
+      <h4>Not just hosting — actual ongoing improvement.</h4>
+      <p>Hosting and infrastructure (Supabase, model API, hosted upload page). Model usage costs (Claude/GPT-4o vision calls per blueprint). Accuracy tuning when you flag a takeoff that came back wrong — I update the rules engine and re-test. New assembly rules added when you start using a new product mix. Quarterly check-ins to review usage and look for new edge cases. This is the difference between "we built it and walked away" and "it gets better the longer you use it."</p>
+    </div>
+
+    <div class="solution-card">
+      <div class="tag">Future Phase (Not Today)</div>
+      <h4>Other constraints stay on the roadmap.</h4>
+      <p>Smart Review Router, Schedule-Linked Material Ordering, and Smart Scheduler remain on the table. We revisit those after the Blueprint Estimator is live, you're getting daily value from it, and we can scope the next move with real data instead of estimates.</p>
+    </div>
+  </section>
+
+  <!-- NEXT STEPS — BLUEPRINT DELIVERY ROADMAP -->
+  <section class="section">
+    <div class="section-label">Next Steps</div>
+    <h2 class="section-title">Blueprint Estimator — delivery path.</h2>
+    <p class="section-intro">From go-ahead to live in ~3 weeks. Your time investment up front is small but critical — the better the inputs in week 1, the more accurate the output by week 3.</p>
+
+    <div class="next-steps">
+      <div class="step-item">
+        <span class="status-badge status-in-progress"><span class="dot"></span>Up Next</span>
+        <div class="step-number">1</div>
+        <h4>Sign SOW + Invoice</h4>
+        <p>I'll send a one-page SOW and an invoice for the $4,500 setup plus first month of $275. Once paid, the clock starts on the 3-week build. First monthly bills 30 days after go-live.</p>
+        <span class="when">This Week</span>
+      </div>
+      <div class="step-item">
+        <span class="status-badge status-pending"><span class="dot"></span>Mike</span>
+        <div class="step-number">2</div>
+        <h4>Send Sample Blueprints</h4>
+        <p>I need 5–10 PDF blueprints you've already bid, plus the manual takeoffs you produced for them. These are my ground truth — what the agent gets benchmarked against during calibration.</p>
+        <span class="when">Week 1</span>
+      </div>
+      <div class="step-item">
+        <span class="status-badge status-pending"><span class="dot"></span>Mike</span>
+        <div class="step-number">3</div>
+        <h4>30-Min Loom Walkthrough</h4>
+        <p>Record yourself bidding one blueprint start to finish — narrate what you measure, what you deduct, what assumptions you make on edge cases (vaulted ceilings, knee walls, conditioned crawl, etc.). This is where your IP gets captured.</p>
+        <span class="when">Week 1</span>
+      </div>
+    </div>
+
+    <div class="next-steps" style="margin-top: 16px;">
+      <div class="step-item">
+        <span class="status-badge status-pending"><span class="dot"></span>Matt</span>
+        <div class="step-number">4</div>
+        <h4>Build MVP</h4>
+        <p>PDF parsing, scale calibration, vision extraction, your assembly rules engine, output format matched to your bid sheet. Hosted upload page. By end of week 2 you have a working tool to test.</p>
+        <span class="when">Weeks 1–2</span>
+      </div>
+      <div class="step-item">
+        <span class="status-badge status-pending"><span class="dot"></span>Both</span>
+        <div class="step-number">5</div>
+        <h4>Calibration Round</h4>
+        <p>Run your sample blueprints through the agent. Side-by-side comparison vs your manual takeoffs. Every disagreement gets logged, the rules get tuned, we re-test until we hit ≥90% agreement on linear measurements.</p>
+        <span class="when">Week 3</span>
+      </div>
+      <div class="step-item">
+        <span class="status-badge status-pending"><span class="dot"></span>Live</span>
+        <div class="step-number">6</div>
+        <h4>Go-Live + 30-Day Tuning</h4>
+        <p>You start using it on real bids. First 30 days I'm tuning continuously — when you flag a takeoff that came back wrong, I update the rules within 48 hours. After 30 days, we're in normal monthly cadence.</p>
+        <span class="when">Week 3+</span>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta">
+      <h2>Ready to go.</h2>
+      <p>SOW is queued up and ready for your signature. Once the 50% deposit is in, week 1 kicks off and you're saving hours by week 3.</p>
+      <a class="cta-btn" href="https://app.pandadoc.com/document/v2?token=a1bd9c12942bf9dc91e8fa0ff1a0d96482a10c98" target="_blank" rel="noopener">Review &amp; Sign SOW →</a>
+      <div class="cta-contact">(248) 243-4471 <span>|</span> hello@rivetops.io</div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <span class="brand">Rivet</span> Automation &nbsp;•&nbsp; AI Profit &amp; Time Audit &nbsp;•&nbsp; Updated April 28, 2026 &nbsp;•&nbsp; Confidential to Mike Elder
+</footer>
+
+</body>
+</html>
